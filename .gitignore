@@ -1,0 +1,10 @@
+# Keep personal photos local, only track .gitkeep
+photos/*
+!photos/.gitkeep
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.env
+.venv/
+.DS_Store

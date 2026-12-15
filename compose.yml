@@ -1,0 +1,33 @@
+services:
+  app:
+    build: ./app
+    container_name: lens-vault-app
+    expose:
+      - "5000"
+    volumes:
+      - ./photos:/data/photos:ro
+      - thumb_data:/data/thumbnails
+    networks:
+      - lens_net
+    restart: unless-stopped
+
+  proxy:
+    image: nginx:alpine
+    container_name: lens-vault-proxy
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - thumb_data:/data/thumbnails:ro
+    depends_on:
+      - app
+    networks:
+      - lens_net
+    restart: unless-stopped
+
+volumes:
+  thumb_data:
+
+networks:
+  lens_net:
+    driver: bridge

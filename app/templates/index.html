@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LensVault — Local EXIF & Photo Organizer</title>
+  <style>
+    :root { --bg: #09090b; --card: #18181b; --border: #27272a; --text: #f4f4f5; --muted: #a1a1aa; --accent: #38bdf8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; padding: 1.5rem; }
+    header { max-width: 1200px; margin: 0 auto 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+    h1 { font-size: 1.5rem; }
+    .badge { background: rgba(56,189,248,0.12); color: var(--accent); border: 1px solid rgba(56,189,248,0.3); padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.85rem; }
+    .grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 0.9rem; overflow: hidden; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 220px; object-fit: cover; background: #000; }
+    .meta { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .title { font-weight: 600; font-size: 0.95rem; word-break: break-all; }
+    .camera { color: var(--accent); font-size: 0.82rem; font-weight: 500; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.35rem; }
+    .pills span { background: #27272a; font-size: 0.76rem; padding: 0.2rem 0.55rem; border-radius: 0.4rem; color: var(--text); }
+    .empty { max-width: 600px; margin: 4rem auto; text-align: center; color: var(--muted); background: var(--card); padding: 2rem; border-radius: 1rem; border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>LensVault</h1>
+      <p style="color: var(--muted); font-size: 0.9rem;">Containerized EXIF Metadata & WebP Thumbnail Engine</p>
+    </div>
+    <span class="badge">{{ photos|length }} Photos Indexed</span>
+  </header>
+
+  {% if photos %}
+  <main class="grid">
+    {% for p in photos %}
+    <article class="card">
+      <img src="{{ p.thumb_url }}" alt="{{ p.filename }}" loading="lazy" />
+      <div class="meta">
+        <div class="title">{{ p.filename }}</div>
+        <div class="camera">{{ p.exif.camera }} • {{ p.exif.date_taken }}</div>
+        <div class="pills">
+          <span>{{ p.exif.focal_length }}</span>
+          <span>{{ p.exif.aperture }}</span>
+          <span>{{ p.exif.shutter }}</span>
+          <span>{{ p.exif.iso }}</span>
+          <span>{{ p.exif.resolution }}</span>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </main>
+  {% else %}
+  <div class="empty">
+    <h2>No photos found in <code>./photos</code></h2>
+    <p style="margin-top: 0.5rem;">Drop <code>.jpg</code> or <code>.png</code> files into your local <code>photos/</code> folder and refresh this page.</p>
+  </div>
+  {% endif %}
+</body>
+</html>
